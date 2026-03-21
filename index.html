@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PO壁打ちセッション | Shinya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --bg-alt: #f3f2ee;
+    --text: #1a1a1a;
+    --text-sub: #5a5a56;
+    --text-light: #8a8a84;
+    --accent: #2d4a3e;
+    --accent-light: #3d6454;
+    --border: #d8d6cf;
+    --border-light: #e8e6e0;
+    --white: #ffffff;
+    --serif: 'Noto Serif JP', serif;
+    --sans: 'Noto Sans JP', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.9;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 248, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  nav .logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.08em;
+  }
+
+  nav .nav-cta {
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    padding: 6px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  nav .nav-cta:hover {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 2rem 80px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-light);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 2.4rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    color: var(--text-sub);
+    line-height: 2;
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-line {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 2rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-light);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  .section-heading {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── ISSUES ── */
+  .issues-section {
+    background: var(--bg-alt);
+    max-width: none;
+    padding: 100px 2rem;
+  }
+
+  .issues-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .issue-item {
+    padding: 2.4rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .issue-item:first-child {
+    border-top: 1px solid var(--border-light);
+  }
+
+  .issue-number {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-light);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.8rem;
+  }
+
+  .issue-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .issue-desc {
+    font-size: 0.88rem;
+    color: var(--text-sub);
+    line-height: 2;
+  }
+
+  /* ── MENU ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .menu-card {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    padding: 2.4rem;
+    border-radius: 3px;
+    transition: border-color 0.3s ease;
+  }
+
+  .menu-card:hover {
+    border-color: var(--border);
+  }
+
+  .menu-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+  }
+
+  .menu-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .menu-desc {
+    font-size: 0.88rem;
+    color: var(--text-sub);
+    line-height: 2;
+    margin-bottom: 1.6rem;
+  }
+
+  .menu-price {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+
+  .menu-price .first-time {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .menu-price-note {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 0.3rem;
+  }
+
+  /* ── PROFILE ── */
+  .profile-section {
+    background: var(--bg-alt);
+    max-width: none;
+    padding: 100px 2rem;
+  }
+
+  .profile-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .profile-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .profile-name {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .profile-role {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.02em;
+  }
+
+  .profile-bio {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    line-height: 2.1;
+  }
+
+  .profile-bio p {
+    margin-bottom: 1.2rem;
+  }
+
+  .profile-links {
+    margin-top: 1.6rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .profile-link {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+
+  .profile-link:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 120px 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-heading {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1.6rem;
+    letter-spacing: 0.03em;
+  }
+
+  .cta-text {
+    font-size: 0.88rem;
+    color: var(--text-sub);
+    line-height: 2;
+    margin-bottom: 2.4rem;
+  }
+
+  .cta-button {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--white);
+    background: var(--accent);
+    text-decoration: none;
+    padding: 14px 40px;
+    letter-spacing: 0.06em;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .cta-button:hover {
+    background: var(--accent-light);
+    transform: translateY(-1px);
+  }
+
+  .cta-sub {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 1.4rem;
+    line-height: 1.8;
+  }
+
+  .cta-sub a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .cta-sub a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.4rem 2rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-light);
+    letter-spacing: 0.08em;
+    border-top: 1px solid var(--border-light);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 100px 1.4rem 60px; }
+    section { padding: 72px 1.4rem; }
+    .issues-section, .profile-section { padding: 72px 1.4rem; }
+    .cta-section { padding: 80px 1.4rem; }
+    .menu-card { padding: 1.8rem; }
+    .hero h1 { font-size: 1.6rem; }
+    .section-heading { font-size: 1.2rem; }
+  }
+
+  @media (min-width: 768px) {
+    .menu-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">Shinya</span>
+  <a href="#booking" class="nav-cta">セッションを予約する</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-label">PO / PdM Consulting</p>
+  <h1>POの「判断」を、<br>一人で抱えない方法がある。</h1>
+  <p class="hero-sub">
+    判断軸の設計、AIの活用設計、チームの立ち上げ。<br>
+    言語化されないまま属人化しがちな部分を、壁打ちで整理する場です。
+  </p>
+  <div class="hero-line"></div>
+</div>
+
+<!-- ISSUES -->
+<div class="issues-section">
+  <div class="issues-inner">
+    <p class="section-label reveal">Issues</p>
+    <h2 class="section-heading reveal">こんな課題はありませんか？</h2>
+
+    <div class="issue-item reveal">
+      <p class="issue-number">01</p>
+      <h3 class="issue-title">POとしての判断軸が明文化されていない</h3>
+      <p class="issue-desc">
+        何を・どこまで決めるべきかの基準が、自分の頭の中にしかない状態。<br>
+        変数が増えるほど、判断の根拠を他者に説明しにくくなる。
+      </p>
+    </div>
+
+    <div class="issue-item reveal">
+      <p class="issue-number">02</p>
+      <h3 class="issue-title">AIのアウトプット品質が、人によってバラつく</h3>
+      <p class="issue-desc">
+        プロンプトの問題ではなく、AIに渡す前提情報（コンテキスト）の設計がチームにない。<br>
+        ツールを入れただけでは、この構造は解決しない。
+      </p>
+    </div>
+
+    <div class="issue-item reveal">
+      <p class="issue-number">03</p>
+      <h3 class="issue-title">Sprint 0が曖昧で、立ち上がりに時間がかかる</h3>
+      <p class="issue-desc">
+        フレームワークの知識はある。でも「自分のプロジェクトでどう組み立てるか」の翻訳が難しい。<br>
+        結果的に走り出してから手戻りが起きる。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section>
+  <p class="section-label reveal">Menu</p>
+  <h2 class="section-heading reveal">提供メニュー</h2>
+
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <span class="menu-tag">Session</span>
+      <h3 class="menu-name">壁打ちセッション</h3>
+      <p class="menu-desc">
+        今あなたが抱えている課題を構造的に整理し、次のアクションを明確にするセッション。PO業務、チーム設計、アジャイルプロセスなどテーマは限定しません。
+      </p>
+      <p class="menu-price">
+        <span class="first-time">初回 ¥5,000</span> / 通常 ¥10,000
+      </p>
+      <p class="menu-price-note">税込・60分・オンライン</p>
+    </div>
+
+    <div class="menu-card reveal">
+      <span class="menu-tag">Diagnosis</span>
+      <h3 class="menu-name">AIコンテキスト診断</h3>
+      <p class="menu-desc">
+        チームがAIに「何を・どう渡しているか」をヒアリングし、コンテキスト設計の改善案を提示。独自フレームワーク「AIコンテキストキュレーション」に基づく診断です。
+      </p>
+      <p class="menu-price">¥10,000</p>
+      <p class="menu-price-note">税込・60分・オンライン</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<div class="profile-section">
+  <div class="profile-inner">
+    <p class="section-label reveal">Profile</p>
+
+    <div class="profile-content reveal">
+      <div>
+        <p class="profile-name">Shinya</p>
+        <p class="profile-role">Product Owner Lead — アジャイル開発専門企業</p>
+
+        <div class="profile-bio">
+          <p>
+            大手製造業のエンジニアを経て、アジャイル開発・プロダクトマネジメント領域へ転身。現在は複数プロジェクトのPO支援、Sprint 0設計、ステークホルダー調整を担当。
+          </p>
+          <p>
+            一貫して取り組んでいるのは「形のないものに形を与えること」。まだ言語化されていない合意を叩き台にして、チームが動ける状態を作る仕事をしています。
+          </p>
+          <p>
+            ポッドキャスト「アサパパらぼ。」365日以上毎日配信中。3児の父。
+          </p>
+        </div>
+
+        <div class="profile-links">
+          <a href="https://x.com/es0612swift" target="_blank" rel="noopener" class="profile-link">X @es0612swift</a>
+          <a href="https://stand.fm/" target="_blank" rel="noopener" class="profile-link">Podcast — アサパパらぼ。</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="booking">
+  <h2 class="cta-heading reveal">セッションについて</h2>
+  <p class="cta-text reveal">
+    オンライン（Zoom / Google Meet）で実施。所要60分。<br>
+    お申し込み後、日程調整のご連絡をお送りします。
+  </p>
+  <a href="#" class="cta-button reveal">セッションを予約する</a>
+  <p class="cta-sub reveal">
+    申し込み前のご質問は<a href="https://x.com/es0612swift" target="_blank" rel="noopener">XのDM</a>でも受け付けています。
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Shinya — PO Consulting</p>
+</footer>
+
+<!-- SCROLL REVEAL -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
